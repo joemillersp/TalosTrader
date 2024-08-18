@@ -1,38 +1,66 @@
 import { useEffect, useState } from 'react';
 import './App.css';
 
-interface Forecast {
-    date: string;
-    temperatureC: number;
-    temperatureF: number;
-    summary: string;
+export interface ParentAccount {
+    mmc: string[];
+    accountId: string;
+    isMParent: boolean;
+    isMChild: boolean;
+    isMultiplex: boolean;
 }
 
+export interface Account {
+    id: string;
+    accountId: string;
+    accountVan: string;
+    accountTitle: string;
+    displayName: string;
+    accountAlias: string;
+    accountStatus: number; // Unix time as a number (long integer equivalent)
+    currency: string;
+    type: string;
+    tradingType: string;
+    faclient: boolean;
+    clearingStatus: string;
+    covestor: boolean;
+    parent: ParentAccount;
+    desc: string;
+}
+
+
 function App() {
-    const [forecasts, setForecasts] = useState<Forecast[]>();
+    const [accounts, setAccounts] = useState<Account[]>();
 
     useEffect(() => {
-        populateWeatherData();
+        populateAccountData();
     }, []);
 
-    const contents = forecasts === undefined
+    const contents = accounts === undefined
         ? <p><em>Loading... Please refresh once the ASP.NET backend has started. See <a href="https://aka.ms/jspsintegrationreact">https://aka.ms/jspsintegrationreact</a> for more details.</em></p>
         : <table className="table table-striped" aria-labelledby="tabelLabel">
             <thead>
                 <tr>
-                    <th>Date</th>
-                    <th>Temp. (C)</th>
-                    <th>Temp. (F)</th>
-                    <th>Summary</th>
+                    <th>accountId</th>
+                    <th>accountTitle</th>
+                    <th>accountStatus</th>
+                    <th>currency</th>
+                    <th>type</th>
+                    <th>tradingType</th>
+                    <th>clearingStatus</th>
                 </tr>
             </thead>
             <tbody>
-                {forecasts.map(forecast =>
-                    <tr key={forecast.date}>
-                        <td>{forecast.date}</td>
-                        <td>{forecast.temperatureC}</td>
-                        <td>{forecast.temperatureF}</td>
-                        <td>{forecast.summary}</td>
+                {accounts.map(account =>
+                    <tr key={account.accountId}>
+
+                        <td>{account.accountId}</td>
+                        <td>{account.accountTitle}</td>
+                        <td>{account.accountStatus}</td>
+                        <td>{account.currency}</td>
+                        <td>{account.type}</td>
+                        <td>{account.tradingType}</td>
+                        <td>{account.clearingStatus}</td>
+
                     </tr>
                 )}
             </tbody>
@@ -40,16 +68,16 @@ function App() {
 
     return (
         <div>
-            <h1 id="tabelLabel">Weather forecast</h1>
+            <h1 id="tabelLabel">Account Info</h1>
             <p>This component demonstrates fetching data from the server.</p>
             {contents}
         </div>
     );
 
-    async function populateWeatherData() {
+    async function populateAccountData() {
         const response = await fetch('weatherforecast');
         const data = await response.json();
-        setForecasts(data);
+        setAccounts(data);
     }
 }
 
