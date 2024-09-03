@@ -2,6 +2,8 @@
 node_modules/
 dist/
 .env
+.env.*
+!.env.example
 .vite/
 
 # Vite
@@ -34,7 +36,6 @@ appsettings.*.json
 
 # React
 build/
-public/
 
 # MacOS
 .DS_Store
@@ -42,3 +43,22 @@ public/
 # Windows
 Thumbs.db
 ehthumbs.db
+
+# Private configuration, certificates and local simulation state
+*.pem
+*.key
+*.pfx
+*.p12
+*.jks
+*.db
+*.db-*
+*.sqlite*
+*.bak
+*.dump
+App_Data/
+TestResults/
+playwright-report/
+test-results/
+coverage/
+__pycache__/
+*.pyc
