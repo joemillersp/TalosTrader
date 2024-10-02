@@ -5,24 +5,42 @@ VisualStudioVersion = 17.8.34525.116
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TalosTrader.Server", "TalosTrader.Server\TalosTrader.Server.csproj", "{0FFB99A7-145A-457F-B85F-83D7D6A1DD96}"
 EndProject
-Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "talostrader.client", "talostrader.client\talostrader.client.esproj", "{F4EFA42E-41CD-462E-ACF2-242B284EE842}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TalosTrader.Tests", "TalosTrader.Tests\TalosTrader.Tests.csproj", "{F455976D-BF30-4903-94B0-73D4FE551165}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
 		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{0FFB99A7-145A-457F-B85F-83D7D6A1DD96}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{0FFB99A7-145A-457F-B85F-83D7D6A1DD96}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0FFB99A7-145A-457F-B85F-83D7D6A1DD96}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0FFB99A7-145A-457F-B85F-83D7D6A1DD96}.Debug|x64.Build.0 = Debug|Any CPU
+		{0FFB99A7-145A-457F-B85F-83D7D6A1DD96}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0FFB99A7-145A-457F-B85F-83D7D6A1DD96}.Debug|x86.Build.0 = Debug|Any CPU
 		{0FFB99A7-145A-457F-B85F-83D7D6A1DD96}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0FFB99A7-145A-457F-B85F-83D7D6A1DD96}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F4EFA42E-41CD-462E-ACF2-242B284EE842}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{F4EFA42E-41CD-462E-ACF2-242B284EE842}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{F4EFA42E-41CD-462E-ACF2-242B284EE842}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
-		{F4EFA42E-41CD-462E-ACF2-242B284EE842}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{F4EFA42E-41CD-462E-ACF2-242B284EE842}.Release|Any CPU.Build.0 = Release|Any CPU
-		{F4EFA42E-41CD-462E-ACF2-242B284EE842}.Release|Any CPU.Deploy.0 = Release|Any CPU
+		{0FFB99A7-145A-457F-B85F-83D7D6A1DD96}.Release|x64.ActiveCfg = Release|Any CPU
+		{0FFB99A7-145A-457F-B85F-83D7D6A1DD96}.Release|x64.Build.0 = Release|Any CPU
+		{0FFB99A7-145A-457F-B85F-83D7D6A1DD96}.Release|x86.ActiveCfg = Release|Any CPU
+		{0FFB99A7-145A-457F-B85F-83D7D6A1DD96}.Release|x86.Build.0 = Release|Any CPU
+		{F455976D-BF30-4903-94B0-73D4FE551165}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F455976D-BF30-4903-94B0-73D4FE551165}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F455976D-BF30-4903-94B0-73D4FE551165}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{F455976D-BF30-4903-94B0-73D4FE551165}.Debug|x64.Build.0 = Debug|Any CPU
+		{F455976D-BF30-4903-94B0-73D4FE551165}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{F455976D-BF30-4903-94B0-73D4FE551165}.Debug|x86.Build.0 = Debug|Any CPU
+		{F455976D-BF30-4903-94B0-73D4FE551165}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F455976D-BF30-4903-94B0-73D4FE551165}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F455976D-BF30-4903-94B0-73D4FE551165}.Release|x64.ActiveCfg = Release|Any CPU
+		{F455976D-BF30-4903-94B0-73D4FE551165}.Release|x64.Build.0 = Release|Any CPU
+		{F455976D-BF30-4903-94B0-73D4FE551165}.Release|x86.ActiveCfg = Release|Any CPU
+		{F455976D-BF30-4903-94B0-73D4FE551165}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
