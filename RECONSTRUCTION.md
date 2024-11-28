@@ -18,3 +18,9 @@ verified and backed up privately outside this repository before cleanup.
 
 Only the local repository was changed. No rewritten history has been pushed to a
 remote service. Old clones and remote copies retain their original metadata.
+
+The delivered clean checkout is created from a bundle containing only the
+anonymized, reachable branches. It does not copy old Git objects, reflogs, IDE
+caches or local settings. The original working folder and the private backup
+still retain original local artifacts: automated approval review blocked their
+destructive purge. Use the delivered clean checkout for sharing.
