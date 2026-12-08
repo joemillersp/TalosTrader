@@ -78,6 +78,11 @@ python -B -m unittest discover -s scripts -p test_audit_repository.py
 Pattern scanning is a useful guard, not a guarantee that every possible secret
 will be detected. Review your diff before committing any real configuration.
 
+The default audit covers every local branch and remote-tracking ref. Use
+`python scripts/audit-repository.py --ref HEAD` to audit the current commit and
+its ancestors instead. CI uses the submitted commit so unrelated legacy branches
+do not contaminate the result; this does not certify those other branches.
+
 ## Publish a local build
 
 ```sh

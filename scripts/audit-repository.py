@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Read-only, dependency-free privacy audit of the checkout and local Git history.
 
-Usage: python scripts/audit-repository.py [--include-unreachable]
+Usage: python scripts/audit-repository.py [--ref HEAD] [--include-unreachable]
 
 Exit codes: 0 = no findings, 1 = findings, 2 = incomplete scan or Git error.
 Only locations and finding categories are printed; matched values are redacted.
@@ -15,6 +15,9 @@ recognize arbitrary names, addresses, encrypted credentials, or image content.
 Author metadata uses a narrow allowlist: neutral contributor names and reserved
 email addresses. An allowlisted identity is not evidence about who did the work.
 Remote repositories and ignored local configuration are outside its scope.
+Use --ref to restrict reachable history to one commit and its ancestors, for
+example when CI has fetched unrelated branches. Checkout files are still scanned;
+--include-unreachable remains an additional repository-wide object check.
 """
 
 from __future__ import annotations
@@ -175,13 +178,19 @@ def scan_commit(data: bytes, oid: str) -> set[Finding]:
     return findings
 
 
-def audit(repo: Path, include_unreachable: bool) -> tuple[set[Finding], int, int]:
+def audit(repo: Path, include_unreachable: bool, ref: str | None = None) -> tuple[set[Finding], int, int]:
     findings: set[Finding] = set()
     skipped_large = 0
     scanned = 0
     git(repo, "rev-parse", "--show-toplevel")
-    # --all deliberately checks remote-tracking refs and tags present locally.
-    commits = git(repo, "rev-list", "--all").decode("ascii").splitlines()
+    # The default checks every local ref. A selected ref is resolved to a single
+    # commit first, so user input can never become a rev-list option or range.
+    scope = "--all"
+    if ref is not None:
+        if not ref:
+            raise AuditError("An audit ref must identify a commit.")
+        scope = git(repo, "rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}").decode("ascii").strip()
+    commits = git(repo, "rev-list", scope).decode("ascii").splitlines()
     blob_paths: dict[str, set[str]] = {}
     for oid in commits:
         findings.update(scan_commit(git(repo, "cat-file", "commit", oid), oid))
@@ -255,11 +264,12 @@ def audit(repo: Path, include_unreachable: bool) -> tuple[set[Finding], int, int
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--repo", type=Path, default=Path.cwd(), help="Repository root (default: current directory)")
+    parser.add_argument("--ref", help="Audit this commit and its ancestors instead of every local ref; checkout files are still scanned")
     parser.add_argument("--include-unreachable", action="store_true", help="Also inspect locally unreachable Git objects")
     args = parser.parse_args(argv)
     try:
         root = Path(git(args.repo, "rev-parse", "--show-toplevel").decode().strip())
-        findings, scanned, skipped_large = audit(root, args.include_unreachable)
+        findings, scanned, skipped_large = audit(root, args.include_unreachable, args.ref)
     except (OSError, ValueError, AuditError):
         print("Audit incomplete: a file or Git object could not be read. Details suppressed for privacy.", file=sys.stderr)
         return 2

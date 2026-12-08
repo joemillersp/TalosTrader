@@ -58,6 +58,59 @@ class DetectorTests(unittest.TestCase):
 
 
 class RepositoryTests(unittest.TestCase):
+    def test_ref_scope_excludes_unrelated_branches_but_checks_selected_ancestry(self):
+        with tempfile.TemporaryDirectory(prefix="talos-audit-scope-") as temp:
+            repo = Path(temp)
+            neutral = {
+                "GIT_AUTHOR_NAME": "TalosTrader Contributors",
+                "GIT_AUTHOR_EMAIL": "contributors@example.invalid",
+                "GIT_COMMITTER_NAME": "TalosTrader Contributors",
+                "GIT_COMMITTER_EMAIL": "contributors@example.invalid",
+            }
+            env = dict(os.environ) | neutral
+
+            def git(*args, identity=None):
+                return subprocess.check_output(
+                    ["git", "-C", temp, *args], env=env | (identity or {}), stderr=subprocess.PIPE
+                ).decode().strip()
+
+            git("init", "--quiet", "--initial-branch=sanitized")
+            git("config", "commit.gpgsign", "false")
+            (repo / "sample.txt").write_text("Safe example.\n", encoding="utf-8")
+            git("add", "sample.txt")
+            git("commit", "--quiet", "-m", "Add safe example")
+
+            git("checkout", "--quiet", "--orphan", "legacy")
+            git("commit", "--quiet", "-m", "Legacy identity fixture", identity={
+                "GIT_AUTHOR_NAME": "Private Person",
+                "GIT_COMMITTER_NAME": "Private Person",
+            })
+            git("update-ref", "refs/remotes/origin/main", git("rev-parse", "HEAD"))
+            git("checkout", "--quiet", "sanitized")
+            self.assertIn("identifying contributor name", {finding.category for finding in audit.audit(repo, False)[0]})
+            self.assertEqual(set(), audit.audit(repo, False, "HEAD")[0])
+            clean = subprocess.run(
+                [sys.executable, str(SCRIPT), "--repo", temp, "--ref", "HEAD"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(0, clean.returncode, clean.stdout + clean.stderr)
+
+            # A removed secret on the selected branch must still be found.
+            secret = "gh" + "p_" + "C" * 36
+            (repo / "sample.txt").write_text(secret + "\n", encoding="utf-8")
+            git("add", "sample.txt")
+            git("commit", "--quiet", "-m", "Add synthetic credential fixture")
+            (repo / "sample.txt").write_text("Removed fixture.\n", encoding="utf-8")
+            git("add", "sample.txt")
+            git("commit", "--quiet", "-m", "Remove fixture")
+            findings = audit.audit(repo, False, "HEAD")[0]
+            categories = {finding.category for finding in findings}
+            self.assertIn("provider credential", categories)
+            self.assertNotIn("identifying contributor name", categories)
+            for invalid_ref in ("--all", "missing-ref", ""):
+                with self.subTest(ref=invalid_ref), self.assertRaises(audit.AuditError):
+                    audit.audit(repo, False, invalid_ref)
+
     def test_removed_secrets_remain_detectable_in_history_and_output_is_redacted(self):
         with tempfile.TemporaryDirectory(prefix="talos-audit-") as temp:
             repo = Path(temp)

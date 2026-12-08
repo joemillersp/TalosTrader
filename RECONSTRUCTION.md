@@ -16,8 +16,10 @@ New commits use the neutral identity `TalosTrader Contributors
 plain, informal language. The original history and uncommitted changes were
 verified and backed up privately outside this repository before cleanup.
 
-Only the local repository was changed. No rewritten history has been pushed to a
-remote service. Old clones and remote copies retain their original metadata.
+The reconstruction was initially local. The owner subsequently requested
+publication of the sanitized development branch. That branch is published
+separately; the remote's original branch is preserved. Old clones and other
+remote branches may retain their original metadata.
 
 The delivered clean checkout is created from a bundle containing only the
 anonymized, reachable branches. It does not copy old Git objects, reflogs, IDE
